@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Todo List</title>
+  <link rel="icon" type="image/png" href="site-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500&family=Kanit:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1 class="title">TODO LIST</h1>
+
+    <div class="header">
+      <div class="search">
+        <input id="search" type="text" placeholder="Search note..." autocomplete="off">
+        <svg class="search-icon" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="M20 20l-3.5-3.5"></path>
+        </svg>
+      </div>
+
+      <div class="select" id="select">
+        <button class="select-button" id="select-button" type="button">
+          <span id="select-label">ALL</span>
+          <svg viewBox="0 0 10 6" width="8" height="5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M1 1l4 4 4-4"></path>
+          </svg>
+        </button>
+        <ul class="select-menu" id="select-menu">
+          <li data-filter="all" class="active">All</li>
+          <li data-filter="complete">Complete</li>
+          <li data-filter="incomplete">Incomplete</li>
+        </ul>
+      </div>
+
+      <button class="theme-button" id="theme-button" type="button" aria-label="Change color scheme">
+        <svg id="theme-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+        </svg>
+      </button>
+    </div>
+
+    <ul class="list" id="list"></ul>
+
+    <div class="empty" id="empty">
+      <img class="empty-img empty-light" src="images/empty-light.png" alt="Empty list" width="220">
+      <img class="empty-img empty-dark" src="images/empty-dark.png" alt="Empty list" width="220">
+      <p>Empty...</p>
+    </div>
+  </div>
+
+  <button class="add-button" id="add-button" type="button" aria-label="Add note">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <path d="M12 5v14M5 12h14"></path>
+    </svg>
+  </button>
+
+  <div class="overlay" id="overlay">
+    <div class="popup">
+      <h2 id="popup-title">NEW NOTE</h2>
+      <input id="note-input" type="text" placeholder="Input your note..." autocomplete="off">
+      <div class="popup-buttons">
+        <button class="btn btn-outline" id="cancel-button" type="button">CANCEL</button>
+        <button class="btn btn-fill" id="apply-button" type="button">APPLY</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
